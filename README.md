@@ -114,4 +114,4 @@ The project uses the **Sample Superstore** dataset, which has three related tabl
 
 ---
 
-**Ammar Fahmi**: feedback welcome. Open an issue or reach out on [LinkedIn](#).
+**Ammar Fahmi**: feedback welcome. Open an issue or reach out on [LinkedIn](https://www.linkedin.com/in/ammar-fahmi).
