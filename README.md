@@ -1,348 +1,117 @@
 # Executive Sales Performance Dashboard
 
-An end-to-end Business Intelligence project developed using **Tableau** to analyze sales performance, product profitability, customer behavior, and regional performance using the Sample Superstore dataset.
+An interactive **Tableau** dashboard that turns four years of retail orders (2013–2016, 9,994 line items, $2.30M in sales) into answers for management. It covers where the money comes from, where profit is lost, and what to do about it.
 
----
+![Executive Overview dashboard showing KPI cards, monthly sales and profit trend, and sales by region, category and segment](screenshots/Dashboard1.png)
 
-## Project Overview
+## Key findings
 
-### Business Problem
+| # | Finding | Evidence |
+|---|---------|----------|
+| 1 | **Heavy discounting causes the losses.** | Orders discounted more than 20% made **–$135K profit (–37% margin)**. Undiscounted orders earned a 30% margin. |
+| 2 | **Furniture sells but barely profits.** | $742K in sales at a **2.5% margin**, compared with about 17% for Technology and Office Supplies. Tables (–$17.7K) and Bookcases (–$3.5K) lose money. |
+| 3 | **Central is the weakest region.** | **7.9% margin**, about half of West's 14.9%, even though Central's sales are third-highest. |
+| 4 | **Revenue is concentrated.** | The top 20% of the 793 customers account for **48% of sales**. |
+| 5 | **Technology leads.** | Highest sales ($836K) and highest margin (17.4%) of any category. |
 
-The management team of a nationwide office supply retailer lacked a centralized reporting solution to monitor overall business performance. Existing reports were static and made it difficult to identify sales trends, profitable products, high-value customers and regional performance.
+## Recommendations
 
-This project aims to develop an interactive Tableau dashboard that enables management to make data-driven decisions through visual analytics and actionable business insights.
+| Finding | Recommendation |
+|---------|----------------|
+| Deep discounts lose money | Cap discounts at 20% unless an exception is approved, and review where Central and Furniture discounts come from |
+| Furniture margins are weak | Reprice or renegotiate supplier costs for Tables and Bookcases, or stop selling the loss-making items |
+| Central underperforms | Compare Central's discounting and product mix with West's, then copy what works in West |
+| Revenue is concentrated | Start a loyalty and retention programme for the top 20% of customers |
+| Technology performs well | Put more inventory and promotion behind Technology |
 
----
+## Business problem
 
-## Project Objectives
+A nationwide office-supply retailer had only static reports, so management couldn't easily see sales trends, profitable products, high-value customers or regional performance. This project gives them one interactive view for making data-driven decisions.
 
-* Develop an executive-level sales performance dashboard.
-* Monitor key business performance indicators (KPIs).
-* Identify top and underperforming products.
-* Analyze customer purchasing behavior.
-* Evaluate regional and managerial performance.
-* Provide actionable recommendations to improve business performance.
+| Stakeholder | What they need from it |
+|-------------|------------------------|
+| CEO | Overall company performance |
+| Sales Manager | Regional sales performance |
+| Product Manager | Product profitability |
+| Operations Manager | Returns and shipping performance |
 
----
+## Dashboards
 
-## Intended Stakeholders
+### 1. Executive Overview
+KPI cards (Total Sales, Profit, Profit Margin, Orders, Average Order Value), a monthly sales and profit trend, a geographic sales map, and sales by region, category and segment. You can filter by year and region.
 
-| Stakeholder                   | Business Need                            |
-| ----------------------------- | ---------------------------------------- |
-| Chief Executive Officer (CEO) | Overall company performance              |
-| Sales Manager                 | Regional sales performance               |
-| Product Manager               | Product profitability                    |
-| Operations Manager            | Return analysis and shipping performance |
+### 2. Product Performance
+Top and bottom 10 products, a sales vs. profit scatter plot, a category heatmap and a product treemap.
 
----
+![Product Performance dashboard](screenshots/Dashboard2.png)
 
+### 3. Customer & Regional Performance
+Top customers, sales by regional manager, segment analysis, shipping-mode analysis, returns analysis and a regional performance map.
 
-# Dataset Description
+![Customer and Regional Performance dashboard](screenshots/Dashboard3.png)
 
-The project uses the **Sample Superstore** dataset consisting of three related tables.
+### Tableau Story
+A four-page guided presentation: **Executive Summary → Product Analysis → Regional Analysis → Recommendations**.
 
-## Orders
+<details>
+<summary>Show story screenshots</summary>
 
-The primary transactional table containing:
+![Story page 1: Executive Summary](screenshots/Story1.png)
+![Story page 2: Product Analysis](screenshots/Story2.png)
+![Story page 3: Regional Analysis](screenshots/Story3.png)
+![Story page 4: Executive Recommendations](screenshots/Story4.png)
 
-* Order information
-* Customer information
-* Product information
-* Geographic information
-* Sales metrics
-* Profit metrics
+</details>
 
-Key Fields:
+## Data
 
-* Order ID
-* Order Date
-* Customer Name
-* Segment
-* Region
-* Category
-* Sub-Category
-* Product Name
-* Sales
-* Quantity
-* Discount
-* Profit
+The project uses the **Sample Superstore** dataset, which has three related tables:
 
----
+- **Orders:** the transaction table (order, customer, product, geography, sales, quantity, discount, profit)
+- **Returns:** returned orders, joined on Order ID to measure how returns affect profit
+- **People:** maps each region to its regional manager
 
-## Returns
+**Preparation:** I checked data types and number formats, removed fields not used in the analysis, and set currency and percentage formatting.
 
-Contains returned orders.
+**Calculated fields**
 
+| Field | Purpose |
+|-------|---------|
+| Profit Margin | `SUM([Profit]) / SUM([Sales])` |
+| Average Order Value | Sales per distinct order |
+| Return Status | Flags returned orders |
+| Returned Profit | Profit tied to returned orders |
 
-Used to analyze the financial impact of product returns.
+## How to view it
 
----
+1. Download [`workbook/Executive Dashboard.twbx`](workbook/Executive%20Dashboard.twbx).
+2. Open it in [Tableau Public](https://public.tableau.com/app/discover) (free) or Tableau Desktop.
+3. Use the year and region filters, click charts to cross-filter, then open the Story tab for the guided presentation.
 
-## People
-
-Maps each sales region to its corresponding regional manager.
-
-
-Used for regional performance analysis.
-
----
-
-# Data Preparation
-
-The following preprocessing steps were performed before analysis.
-
-### Data Cleaning
-
-* Verified data types.
-* Ensured numerical fields were correctly formatted.
-* Removed unnecessary fields from the analysis.
-* Applied appropriate currency and percentage formatting.
-
----
-
-### Calculated Fields
-
-| Calculated Field    | Purpose                                        |
-| ------------------- | ---------------------------------------------- |
-| Profit Margin       | Measure profitability                          |
-| Average Order Value | Average revenue generated per order            |
-| Return Status       | Identify returned orders                       |
-| Returned Profit     | Measure profit associated with returned orders |
-
----
-
-# Dashboard Overview
-
-The project consists of **three interactive dashboards** and **Tableau Story**.
-
----
-
-## Dashboard 1 — Executive Overview
-
-### Purpose
-
-Provide management with a high-level overview of business performance.
-
-### KPIs
-
-* Total Sales
-* Total Profit
-* Profit Margin
-* Total Orders
-* Average Order Value
-
-### Visualizations
-
-* KPI Cards
-* Monthly Sales Trend
-* Sales by Region
-* Sales by Category
-* Sales by Customer Segment
-* Geographic Sales Map
-
-**Dashboard Screenshot**
-
-![Loading...](screenshots/Dashboard1.png)
-
----
-
-## Dashboard 2 — Product Performance
-
-### Purpose
-
-Identify products and categories contributing most to company profitability.
-
-### Visualizations
-
-* Top 10 Products
-* Bottom 10 Products
-* Sales vs Profit Scatter Plot
-* Category Heatmap
-* Product Treemap
-
-**Dashboard Screenshot**
-
-![Loading...](screenshots/Dashboard2.png)
-
----
-
-## Dashboard 3 — Customer & Regional Performance
-
-### Purpose
-
-Understand customer behavior, regional performance, shipping methods and return analysis.
-
-### Visualizations
-
-* Top Customers
-* Sales by Regional Manager
-* Customer Segment Analysis
-* Shipping Mode Analysis
-* Returns Analysis
-* Regional Performance Map
-
-**Dashboard Screenshot**
-
-![Loading...](screenshots/Dashboard3.png)
-
----
-
-# Tableau Story
-
-The Tableau Story presents the dashboards as a business presentation.
-
-| Story Page                | Purpose                           |
-| ------------------------- | --------------------------------- |
-| Executive Summary         | Overall company performance       |
-| Product Analysis          | Product profitability             |
-| Regional Analysis         | Customer and regional performance |
-| Executive Recommendations | Business recommendations          |
-
-**Story Screenshots**
-
-![Loading...](screenshots/Story1.png)
-![Loading...](screenshots/Story2.png)
-![Loading...](screenshots/Story3.png)
-![Loading...](screenshots/Story4.png)
-
----
-
-# Key Business Insights
-
-## 1. West Region Generated the Highest Revenue
-
-The West region consistently produced the highest sales while maintaining healthy profit margins.
-
-**Business Impact**
-
-The region represents the company's strongest performing market.
-
----
-
-## 2. Technology Products Deliver the Highest Profit
-
-Technology products generated both high sales and strong profit margins.
-
-**Business Impact**
-
-Technology should remain a strategic investment category.
-
----
-
-## 3. Furniture Products Have Lower Profit Margins
-
-Although Furniture contributed significant revenue, profitability remained comparatively weak.
-
-**Business Impact**
-
-Revenue growth does not necessarily translate into profitability.
-
----
-
-## 4. Customer Revenue is Highly Concentrated
-
-A relatively small group of customers contributed a significant proportion of total sales.
-
-**Business Impact**
-
-Customer retention strategies should prioritize these high-value customers.
-
----
-
-# Business Recommendations
-
-| Finding                        | Recommendation                                             |
-| ------------------------------ | ---------------------------------------------------------- |
-| Strong Technology performance  | Increase inventory and promotional activities              |
-| Low Furniture profitability    | Review pricing strategy and supplier costs                 |
-| West region outperforms others | Replicate successful sales strategies across other regions |
-| High-value customers           | Implement customer loyalty and retention programs          |
-
----
-
-# Skills Demonstrated
-
-## Business Intelligence
-
-* Executive Dashboard Design
-* KPI Development
-* Data Storytelling
-* Business Analysis
-* Decision Support
-
-## Tableau
-
-* Dashboard Development
-* Interactive Filters
-* Dashboard Actions
-* Story Creation
-* Calculated Fields
-* Maps
-* Heatmaps
-* Scatter Plots
-
-## Data Analysis
-
-* Data Cleaning
-* Data Modeling
-* Relationship Modeling
-* Profitability Analysis
-* Customer Analysis
-* Regional Performance Analysis
-
----
-
-# Repository Structure
+## Repository structure
 
 ```
 .
 ├── README.md
 ├── workbook/
-│   └── Executive Sales Dashboard.twbx
+│   └── Executive Dashboard.twbx    # Tableau packaged workbook
 ├── dataset/
-│   └── Sample Superstore.xlsx
-├── screenshots/
-│   ├── Dashboard1.png
-│   ├── Dashboard2.png
-│   ├── Dashboard3.png
-│   ├── Story1.png
-│   ├── Story2.png
-│   ├── Story3.png
-│   └── Story4.png
+│   └── Sample-Superstore.xls       # Orders, Returns, People
+└── screenshots/                    # Dashboard and story images
 ```
 
----
+## Skills demonstrated
 
-# Instructions
+**Tableau:** dashboard design, KPI cards, calculated fields, interactive filters and dashboard actions, maps, heatmaps, scatter plots, treemaps, Story
+**Analysis:** relationship modelling across three tables, profitability and discount analysis, customer concentration, regional comparison
+**Business:** turning findings into specific recommendations for each stakeholder
 
-1. Download the Tableau workbook (`.twbx`).
-2. Open it using Tableau Desktop or Tableau Public.
-3. Navigate through the dashboards.
-4. Explore the interactive filters and dashboard actions.
-5. Review the Tableau Story for a guided business presentation.
+## Future improvements
 
----
-
-# Tools & Technologies
-
-* Tableau Desktop
-* Microsoft Excel
+- Publish to Tableau Public for a link that works without downloading
+- Connect to a SQL database with scheduled refreshes
+- Add sales forecasting
 
 ---
 
-# Future Improvements
-
-Potential enhancements include:
-
-* Connecting to a live SQL database.
-* Automating data refreshes.
-* Publishing dashboards to Tableau Public or Tableau Server.
-* Incorporating predictive analytics and forecasting.
-
----
-
-# Author
-
-**Ammar Fahmi**
-
-Feel free to explore the workbook and provide feedback.
+**Ammar Fahmi**: feedback welcome. Open an issue or reach out on [LinkedIn](#).
